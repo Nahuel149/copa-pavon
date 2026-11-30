@@ -15,6 +15,7 @@ const clubs: [string, string[]][] = [
   ["sarmiento-junin", ["Sarmiento Junín", "Sarmiento (Junín)"]],
   ["deportivo-riestra", ["Deportivo Riestra"]],
   ["tigre", ["Tigre"]],
+  ["rosario-central", ["Rosario Central"]],
   ["river-plate", ["River Plate"]],
   ["velez-sarsfield", ["Vélez Sarsfield"]],
   ["independiente", ["Independiente"]],
