@@ -157,8 +157,9 @@ export default function EliminatoriasPage() {
         .filter((group) => group.fixtures.length > 0),
     [fixtureStatus, fixturesByStage],
   );
-  const activeStageGroups = stageGroups.filter((group) => !group.closed);
-  const closedStageGroups = stageGroups.filter((group) => group.closed);
+  const isClosedFixture = (fixture: KnockoutFixture) => !isKnockoutSchedulePending(fixture) && fixtureStatus[fixture.id]?.open === false;
+  const activeStageGroups = stageGroups.map((group) => ({ ...group, fixtures: group.fixtures.filter((fixture) => !isClosedFixture(fixture)) })).filter((group) => group.fixtures.length > 0);
+  const closedFixtures = stageGroups.flatMap((group) => group.fixtures.filter(isClosedFixture));
 
   const importantPanel = (
     <section className="validationPanel dangerPanel" aria-live="polite">
@@ -753,18 +754,16 @@ export default function EliminatoriasPage() {
       </div>
 
 
-      {closedStageGroups.length > 0 ? (
-        <section className="pageStack closedRoundsStack" aria-label="Rondas cerradas">
-          <p>Los partidos cerrados no se pueden completar ni editar y no impiden enviar los próximos. Si te anotaste después del cierre, esos partidos suman 0 puntos y no cuentan como faltantes para la eliminación.</p>
-          {closedStageGroups.map((group) => (
-            <details className="closedRoundFold" key={group.stage}>
-              <summary>
-                <span>{knockoutStageLabels[group.stage]}</span>
-                <strong>{group.fixtures.length} cruces cerrados</strong>
-              </summary>
-              <div className="matchGrid">{group.fixtures.map(renderFixtureCard)}</div>
-            </details>
-          ))}
+      {closedFixtures.length > 0 ? (
+        <section className="pageStack closedRoundsStack" aria-label="Partidos anteriores">
+          <details className="closedRoundFold">
+            <summary>
+              <span>Partidos anteriores</span>
+              <strong>{closedFixtures.length} partidos cerrados</strong>
+            </summary>
+            <p>Estos partidos ya cerraron. Podés consultar tus pronósticos, pero no editarlos. No impiden enviar los próximos partidos.</p>
+            <div className="matchGrid">{closedFixtures.map(renderFixtureCard)}</div>
+          </details>
         </section>
       ) : null}
       {importantPanel}
