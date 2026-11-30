@@ -912,6 +912,7 @@ export default function TablaPage() {
             { prefix: "sudamericana-", title: "Copa Sudamericana", format: "Semifinales y final" },
             { prefix: "libertadores-", title: "Copa Libertadores", format: "Semifinales y final" },
             { prefix: "copa-argentina-", title: "Copa Argentina", format: "Partido único" },
+            { prefix: "copa-liga-", title: "Copa de la Liga", format: "Semifinales · partido único" },
           ].map((competition) => (
             <article className="homeCompetition" key={competition.prefix}>
               <header><h2>{competition.title}</h2><span>{competition.format}</span></header>
@@ -927,7 +928,7 @@ export default function TablaPage() {
           ))}
         </div>
         </details>
-        <p className="homeFixturesNote">Copa de la Liga: los cruces se publicarán cuando estén confirmados. Las finales continentales ya están habilitadas para pronosticar. Cierran 10 minutos antes del inicio.</p>
+        <p className="homeFixturesNote">Copa de la Liga: semifinales confirmadas para el fin de semana del 5 y 6 de diciembre; día y horario a confirmar. Las finales continentales ya están habilitadas para pronosticar. Cierran 10 minutos antes del inicio.</p>
       </section>
 
       <section className="commentsPanel" aria-label="Comentarios">
