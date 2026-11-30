@@ -928,7 +928,7 @@ export default function TablaPage() {
           ))}
         </div>
         </details>
-        <p className="homeFixturesNote">Copa de la Liga: semifinales confirmadas para el fin de semana del 5 y 6 de diciembre; día y horario a confirmar. Las finales continentales ya están habilitadas para pronosticar. Cierran 10 minutos antes del inicio.</p>
+        <p className="homeFixturesNote">Copa de la Liga: semifinales el 5 y 6 de diciembre, con horarios a confirmar. Las finales continentales ya están habilitadas para pronosticar. Cierran 10 minutos antes del inicio.</p>
       </section>
 
       <section className="commentsPanel" aria-label="Comentarios">

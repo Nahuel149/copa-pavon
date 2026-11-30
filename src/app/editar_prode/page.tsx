@@ -151,13 +151,13 @@ export default function EliminatoriasPage() {
       knockoutStages
         .map((stage) => {
           const stageFixtures = (fixturesByStage[stage] ?? []).toSorted((a, b) => a.order - b.order);
-          const closed = stageFixtures.length > 0 && stageFixtures.every((fixture) => !isKnockoutSchedulePending(fixture) && fixtureStatus[fixture.id]?.open === false);
+          const closed = stageFixtures.length > 0 && stageFixtures.every((fixture) => fixtureStatus[fixture.id]?.open === false && (!isKnockoutSchedulePending(fixture) || !!fixtureStatus[fixture.id]?.editDeadline));
           return { stage, fixtures: stageFixtures, closed };
         })
         .filter((group) => group.fixtures.length > 0),
     [fixtureStatus, fixturesByStage],
   );
-  const isClosedFixture = (fixture: KnockoutFixture) => !isKnockoutSchedulePending(fixture) && fixtureStatus[fixture.id]?.open === false;
+  const isClosedFixture = (fixture: KnockoutFixture) => fixtureStatus[fixture.id]?.open === false && (!isKnockoutSchedulePending(fixture) || !!fixtureStatus[fixture.id]?.editDeadline);
   const activeStageGroups = stageGroups.map((group) => ({ ...group, fixtures: group.fixtures.filter((fixture) => !isClosedFixture(fixture)) })).filter((group) => group.fixtures.length > 0);
   const closedFixtures = stageGroups.flatMap((group) => group.fixtures.filter(isClosedFixture));
 
@@ -505,7 +505,7 @@ export default function EliminatoriasPage() {
           <TeamBadge team={fixture.away} />
         </h2>
         <small className={fixtureOpen ? "editState open" : "editState closed"}>
-          {isKnockoutSchedulePending(fixture) ? (fixture.scheduledDate ? `${fixture.scheduledDate.split("-").reverse().join("/")} · horario a confirmar. Pronósticos disponibles cuando se confirme.` : "Fecha y horario a confirmar. Pronósticos disponibles cuando se programe.") : fixtureOpen ? `Partido editable hasta ${deadline}` : "Este partido ya cerro."}
+          {isKnockoutSchedulePending(fixture) ? (fixture.scheduledDate ? `${fixture.scheduledDate.split("-").reverse().join("/")} · horario a confirmar. ${fixtureOpen ? `Cierre provisorio: ${deadline}.` : lock?.editDeadline ? "Pronósticos cerrados." : "Pronósticos disponibles cuando se confirme."}` : "Fecha y horario a confirmar. Pronósticos disponibles cuando se programe.") : fixtureOpen ? `Partido editable hasta ${deadline}` : "Este partido ya cerro."}
         </small>
         {renderFixtureRuleNote(fixture)}
         <div className="scoreInputs">
@@ -673,7 +673,7 @@ export default function EliminatoriasPage() {
                       <TeamBadge team={fixture.away} />
                     </h2>
                     <small className={fixtureOpen ? "editState open" : "editState closed"}>
-                      {isKnockoutSchedulePending(fixture) ? (fixture.scheduledDate ? `${fixture.scheduledDate.split("-").reverse().join("/")} · horario a confirmar. Pronósticos disponibles cuando se confirme.` : "Fecha y horario a confirmar. Pronósticos disponibles cuando se programe.") : fixtureOpen ? `Partido editable hasta ${deadline}` : "Este partido ya cerro."}
+                      {isKnockoutSchedulePending(fixture) ? (fixture.scheduledDate ? `${fixture.scheduledDate.split("-").reverse().join("/")} · horario a confirmar. ${fixtureOpen ? `Cierre provisorio: ${deadline}.` : lock?.editDeadline ? "Pronósticos cerrados." : "Pronósticos disponibles cuando se confirme."}` : "Fecha y horario a confirmar. Pronósticos disponibles cuando se programe.") : fixtureOpen ? `Partido editable hasta ${deadline}` : "Este partido ya cerro."}
                     </small>
                     {renderFixtureRuleNote(fixture)}
                     <div className="scoreInputs">

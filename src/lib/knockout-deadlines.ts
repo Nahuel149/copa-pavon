@@ -67,7 +67,11 @@ export function getKnockoutStageEditDeadline(stage: KnockoutStage, fixtures: Kno
 }
 
 export function getKnockoutEditDeadline(fixture: KnockoutFixture, fixtures: KnockoutFixture[] = []) {
-  if (isKnockoutSchedulePending(fixture)) return "";
+  if (isKnockoutSchedulePending(fixture)) {
+    if (!fixture.id.startsWith("copa-liga-") || !fixture.scheduledDate) return "";
+    const provisionalClose = new Date(`${fixture.scheduledDate}T00:00:00-03:00`);
+    return Number.isNaN(provisionalClose.getTime()) ? "" : provisionalClose.toISOString();
+  }
   const kickoff = new Date(getKnockoutKickoffAt(fixture)).getTime();
   const fallback = new Date(getKnockoutStageEditDeadline(fixture.stage, fixtures.length > 0 ? fixtures : [fixture])).getTime();
   const baseTime = Number.isNaN(kickoff) ? fallback : kickoff;
@@ -80,7 +84,6 @@ export function isKnockoutStageSuperseded(stage: KnockoutStage, fixtures: Knocko
 }
 
 export function isKnockoutFixtureEditable(fixture: KnockoutFixture, now = new Date(), fixtures: KnockoutFixture[] = []) {
-  if (isKnockoutSchedulePending(fixture)) return false;
   const competition = (item: KnockoutFixture) => item.id.match(/^(sudamericana|libertadores|copa-argentina|copa-liga)-/)?.[1] ?? "legacy";
   const sameCompetition = fixtures.filter((item) => competition(item) === competition(fixture));
   if (isKnockoutStageSuperseded(fixture.stage, sameCompetition)) return false;
