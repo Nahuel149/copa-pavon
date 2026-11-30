@@ -1,5 +1,5 @@
 import { knockoutStageLabels, type KnockoutFixture, type KnockoutStage } from "./matches";
-import { getKnockoutEditDeadline } from "./knockout-deadlines";
+import { getKnockoutEditDeadline, isKnockoutSchedulePending } from "./knockout-deadlines";
 import { type KnockoutPrediction, type Submission } from "./prode";
 
 export const knockoutPublicUnlocks: Record<KnockoutStage, string> = {
@@ -12,7 +12,7 @@ export const knockoutPublicUnlocks: Record<KnockoutStage, string> = {
 };
 
 export function getKnockoutFixturePublicUnlock(fixture: KnockoutFixture, fixtures: KnockoutFixture[] = []) {
-  return getKnockoutEditDeadline(fixture, fixtures);
+  return isKnockoutSchedulePending(fixture) ? "" : getKnockoutEditDeadline(fixture, fixtures);
 }
 
 export function isKnockoutFixturePublic(fixture: KnockoutFixture, now = new Date(), fixtures: KnockoutFixture[] = []) {
