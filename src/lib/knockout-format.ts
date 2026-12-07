@@ -21,3 +21,5 @@ export function needsQualifierSelection(fixture: KnockoutFixture, homeGoals: str
   if (isFirstLeg(fixture)) return false;
   return isSecondLeg(fixture) || usesSeparatedKnockoutScoring(fixture) || Number(homeGoals) === Number(awayGoals);
 }
+
+export const doublePointsFinalId = "copa-liga-2026-final-central-river";

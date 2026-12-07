@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { CheckCircle2, Loader2, LogIn, Send } from "lucide-react";
 import { TeamBadge } from "@/app/components/TeamBadge";
+import { doublePointsFinalId } from "@/lib/knockout-format";
 import { isKnockoutSchedulePending } from "@/lib/knockout-deadlines";
 import { formatArgentinaDateTime, formatArgentinaTime } from "@/lib/argentina-time";
 import { readJsonResponse } from "@/lib/client-json";
@@ -326,7 +327,7 @@ export default function EliminatoriasPage() {
     if (!hasRosterScorerOptions(fixture.stage) || options.length === 0) {
       return (
         <label className="scorerInput">
-          <span>Goleador del partido (+1)</span>
+          <span>Goleador del partido ({fixture.id === doublePointsFinalId ? "+2" : "+1"})</span>
           <input
             value={value.goalScorer ?? ""}
             onChange={(event) => setGoalScorer(fixture.id, event.target.value)}
@@ -338,7 +339,7 @@ export default function EliminatoriasPage() {
     }
 
     const usesFixedScorerPoints = fixture.stage === "SF" || fixture.stage === "FINAL";
-    const fixedScorerPoints = 1;
+    const fixedScorerPoints = fixture.id === doublePointsFinalId ? 2 : 1;
 
     return (
       <label className="scorerInput">
@@ -392,8 +393,8 @@ export default function EliminatoriasPage() {
     if (fixture.stage === "FINAL") {
       return (
         <section className="knockoutRuleNote compactRuleNote">
-          <strong>Final</strong>
-          <span>Exacto 5 o resultado 3. Goleador +1, campeón +1 y minoría +2. Máximo: 9 puntos.</span>
+          <strong>{fixture.id === doublePointsFinalId ? "Final · Puntaje doble" : "Final"}</strong>
+          <span>{fixture.id === doublePointsFinalId ? "Exacto 10 o resultado 6. Goleador +2, campeón +2 y minoría +4. Máximo: 18 puntos." : "Exacto 5 o resultado 3. Goleador +1, campeón +1 y minoría +2. Máximo: 9 puntos."}</span>
         </section>
       );
     }

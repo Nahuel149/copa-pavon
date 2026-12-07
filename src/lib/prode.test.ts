@@ -897,6 +897,17 @@ describe("prode scoring", () => {
     expect(row.pointAudit).toEqual(expect.arrayContaining([expect.objectContaining({ category: "underdog", points: 2 })]));
   });
 
+  it("awards 18 points for a complete hit in the designated double-points final", () => {
+    const fixture: KnockoutFixture = { id: "copa-liga-2026-final-central-river", order: 16, stage: "FINAL", home: "Rosario Central", away: "River Plate" };
+    const prediction = { fixtureId: fixture.id, homeGoals: 1, awayGoals: 0, qualifiedTeam: "home" as const, goalScorer: "Di María" };
+    const result = { ...prediction, scorerNames: ["Di María"] };
+    const submission = { ...submissionFromPayload(), knockoutPredictions: [prediction] };
+    const row = scoreSubmission(submission, { ...emptyResults, knockoutFixtures: [fixture], knockoutResults: [result] }, [submission]);
+    expect(row.knockoutPoints).toBe(18);
+    expect(row.pointAudit.map((entry) => entry.points)).toEqual(expect.arrayContaining([10, 2, 2, 4]));
+    expect(scoreKnockoutPredictionForFixture({ ...prediction, homeGoals: 2 }, result, fixture).basePoints).toBe(6);
+  });
+
   it("adds the minority qualifier bonus only from quarterfinals onward", () => {
     const fixture: KnockoutFixture = { id: "k-qf-underdog", order: 1, stage: "QF", home: "Argentina", away: "Colombia" };
     const submissions = Array.from({ length: 8 }, (_, index) => ({

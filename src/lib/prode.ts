@@ -1,3 +1,4 @@
+import { doublePointsFinalId } from "./knockout-format";
 import {
   groupMap,
   groups,
@@ -384,7 +385,7 @@ export function getKnockoutUnderdogBonus(
   if (usesSeparatedKnockoutScoring(fixture)) {
     if (!requiresQualifier(fixture) || !prediction.qualifiedTeam || prediction.qualifiedTeam !== result.qualifiedTeam) return 0;
     const votes = getKnockoutQualifierVoteCounts(fixture, submissions);
-    return votes[prediction.qualifiedTeam] > 0 && votes[prediction.qualifiedTeam] <= 7 ? 2 : 0;
+    return votes[prediction.qualifiedTeam] > 0 && votes[prediction.qualifiedTeam] <= 7 ? (fixture.id === doublePointsFinalId ? 4 : 2) : 0;
   }
 
   const predictionQualified = getKnockoutQualifiedTeam(prediction.homeGoals, prediction.awayGoals, prediction.qualifiedTeam);
@@ -418,10 +419,11 @@ export function scoreKnockoutPredictionForFixture(
   if (fixture && usesSeparatedKnockoutScoring(fixture)) {
     const exact = prediction.homeGoals === result.homeGoals && prediction.awayGoals === result.awayGoals;
     const sameOutcome = getOutcome(prediction.homeGoals, prediction.awayGoals) === getOutcome(result.homeGoals, result.awayGoals);
-    const basePoints = exact ? scoring.exact : sameOutcome ? scoring.winner : 0;
-    const qualifierPoints = requiresQualifier(fixture) && prediction.qualifiedTeam && prediction.qualifiedTeam === result.qualifiedTeam ? 1 : 0;
-    const scorerPoints = knockoutScorerBonusPoints(prediction, result, fixture);
-    const underdogPoints = qualifierPoints ? Math.min(2, Math.max(0, options.underdogBonus ?? 0)) : 0;
+    const multiplier = fixture.id === doublePointsFinalId ? 2 : 1;
+    const basePoints = (exact ? scoring.exact : sameOutcome ? scoring.winner : 0) * multiplier;
+    const qualifierPoints = requiresQualifier(fixture) && prediction.qualifiedTeam && prediction.qualifiedTeam === result.qualifiedTeam ? multiplier : 0;
+    const scorerPoints = knockoutScorerBonusPoints(prediction, result, fixture) * multiplier;
+    const underdogPoints = qualifierPoints ? Math.min(2 * multiplier, Math.max(0, options.underdogBonus ?? 0)) : 0;
     const totalPoints = basePoints + qualifierPoints + scorerPoints + underdogPoints;
     return { basePoints, qualifierPoints, scorerPoints, underdogPoints, totalPoints,
       verdict: exact ? "exact" as const : totalPoints > 0 ? "partial" as const : "miss" as const };
@@ -1095,7 +1097,7 @@ export function scoreSubmission(submission: Submission, results: ResultStore, al
       });
     }
 
-    const scorerPoints = knockoutScorerBonusPoints(prediction, result, fixture);
+    const scorerPoints = scored.scorerPoints;
     const scorerHit = scorerPoints > 0;
     if (scorerHit) {
       knockoutPoints += scorerPoints;

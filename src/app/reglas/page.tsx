@@ -136,9 +136,14 @@ export default function ReglasPage() {
           <p className="scoreRuleLegend">Exacto 3 + clasificado 1 + goleador 1 + minoría 2.</p>
         </article>
         <article>
-          <span>Final</span>
+          <span>Finales con puntaje habitual</span>
           <strong>Máximo 9</strong>
           <p className="scoreRuleLegend">Exacto 5 + campeón 1 + goleador 1 + minoría 2. Si no acertás el exacto, el resultado correcto vale 3.</p>
+        </article>
+        <article>
+          <span>Final Rosario Central–River · Puntaje doble</span>
+          <strong>Máximo 18</strong>
+          <p className="scoreRuleLegend">Exacto 10 o resultado correcto 6. Campeón +2, goleador +2 y minoría +4 si acertás al campeón y recibió siete votos o menos.</p>
         </article>
       </section>
 
