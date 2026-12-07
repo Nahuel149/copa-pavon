@@ -869,7 +869,19 @@ export function countMissedClosedKnockoutPredictions(submission: Submission, res
   }, 0);
 }
 
-const knockoutEliminationExemptions = new Set(["maxi"]);
+const knockoutEliminationExemptions = new Set([
+  "maxi",
+  "andress",
+  "cristian gonzalez",
+  "enzo",
+  "fabio",
+  "fer",
+  "gonza el campeon del mundo",
+  "gordo trolo de saenz pena",
+  "miguel (entrerriano, no simocanian)",
+  "msr",
+  "zino",
+]);
 
 export function isEliminatedFromKnockoutTable(submission: Submission, results: ResultStore, now = new Date()) {
   if (knockoutEliminationExemptions.has(submission.normalizedName)) return false;
