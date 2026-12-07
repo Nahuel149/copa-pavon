@@ -872,14 +872,9 @@ export function countMissedClosedKnockoutPredictions(submission: Submission, res
 const knockoutEliminationExemptions = new Set([
   "maxi",
   "andress",
-  "cristian gonzalez",
-  "enzo",
-  "fabio",
   "fer",
-  "gonza el campeon del mundo",
   "gordo trolo de saenz pena",
   "miguel (entrerriano, no simocanian)",
-  "msr",
   "zino",
 ]);
 
